@@ -81,7 +81,8 @@ Desde la ruta donde clonaste el repo:
 ```bash
 chmod +x setup.sh lib/common.sh dev/ubuntu/*.sh dev/arch/*.sh \
   gui/setup.sh gui/lib/*.sh gui/termux/*.sh gui/x11/ubuntu/*.sh \
-  gui/x11/arch/*.sh termux/*.sh
+  gui/x11/arch/*.sh termux/*.sh gui/optimize/note20ultra/termux/*.sh \
+  gui/optimize/note20ultra/distro/*.sh
 ./setup.sh all
 ```
 
@@ -176,14 +177,19 @@ Incluye:
 - Notas sobre chroot como mejora real de rendimiento con root.
 
 ```bash
-bash gui/optimize/note20ultra/termux/install-shareduid-x11.sh
-bash gui/optimize/note20ultra/termux/root-tweaks.sh
-# dentro del proot:
-./gui/optimize/note20ultra/distro/install-mesa.sh
-./gui/optimize/note20ultra/distro/kde-optimize.sh
-# de vuelta en Termux:
-bash gui/optimize/note20ultra/termux/launch-kde-optimized.sh ubuntu
+# Termux (host): deps + sharedUid + tweaks de root
+bash gui/optimize/note20ultra/termux/setup.sh all
+
+# Dentro del proot: Mesa + optimizar KDE + verificar
+./gui/optimize/note20ultra/distro/setup.sh all
+
+# De vuelta en Termux: abre KDE optimizado
+bash gui/optimize/note20ultra/termux/setup.sh launch ubuntu
 ```
+
+Cada `setup.sh` acepta `status` para diagnóstico y `--help` para ver todas las
+acciones. Instrucciones completas en
+[`gui/optimize/note20ultra/README.md`](gui/optimize/note20ultra/README.md).
 
 ## Notas sobre proot-distro
 

@@ -28,7 +28,54 @@ One UI 8 y de GPU están pensados para este dispositivo.
 5. **Sí hay paquetes extra que instalar**: APK sharedUid, `virglrenderer-android`,
    Mesa/`mesa-utils` en la distro, `tsu` para root y los ajustes de KDE.
 
-## Instalación
+## Ejecución rápida con setup.sh
+
+Cada subcarpeta tiene un `setup.sh` que detecta el entorno, comprueba qué falta y
+ejecuta los scripts en orden. Úsalo desde la raíz del repo.
+
+### En Termux (host)
+
+```bash
+bash gui/optimize/note20ultra/termux/setup.sh status   # diagnóstico
+bash gui/optimize/note20ultra/termux/setup.sh all      # deps + sharedUid + tweaks root
+bash gui/optimize/note20ultra/termux/setup.sh launch ubuntu
+```
+
+Acciones: `all`, `install`, `tweaks`, `launch`, `status`, `help`.
+
+- `all` instala X11/sharedUid y, si hay `tsu`/`su`, aplica los tweaks de root.
+- `launch` pasa el resto de argumentos a `launch-kde-optimized.sh`.
+- `status` muestra modelo, Android/One UI, si están `termux-x11`, VirGL y root,
+  el APK sharedUid, y avisa si Termux viene de Play/F-Droid.
+
+### Dentro del proot
+
+```bash
+proot-distro login ubuntu
+./gui/optimize/note20ultra/distro/setup.sh status      # diagnóstico
+./gui/optimize/note20ultra/distro/setup.sh all         # Mesa + optimizar KDE + verificar
+./gui/optimize/note20ultra/distro/setup.sh verify      # solo GPU
+```
+
+Acciones: `all`, `mesa`, `kde`, `install-kde`, `verify`, `status`, `help`.
+
+- `all` instala Mesa, optimiza KDE si ya existe y verifica la GPU si hay
+  `DISPLAY`.
+- `kde` solo optimiza; si KDE no está instalado, te indica cómo hacerlo.
+- `install-kde` delega en `gui/setup.sh install kde`.
+
+Orden recomendado:
+
+```text
+1. termux/setup.sh all
+2. (en el proot) distro/setup.sh all
+3. termux/setup.sh launch ubuntu
+```
+
+> `termux/setup.sh` debe ejecutarse en Termux y `distro/setup.sh` dentro del
+> proot. Cada uno detecta si estás en el sitio equivocado y te avisa.
+
+## Instalación manual (alternativa)
 
 ### 0. Requisitos
 
@@ -150,10 +197,12 @@ memoria; no esperes rendimiento de laptop.
 ```text
 gui/optimize/note20ultra/
 ├── termux/
+│   ├── setup.sh                   # orquesta install + tweaks + launch
 │   ├── install-shareduid-x11.sh   # APK sharedUid + virglrenderer
 │   ├── root-tweaks.sh             # phantom killer, whitelist, wakelock
 │   └── launch-kde-optimized.sh    # lanzador KDE optimizado
 └── distro/
+    ├── setup.sh                   # orquesta mesa + kde + verify
     ├── install-mesa.sh            # Mesa + mesa-utils
     ├── kde-optimize.sh            # KWin/Baloo/Akonadi off
     └── verify-gpu.sh              # comprueba virgl vs llvmpipe
