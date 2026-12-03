@@ -110,6 +110,18 @@ DISPLAY=:0 ./gui/x11/ubuntu/start-session.sh xfce
 DISPLAY=:0 ./gui/x11/arch/start-session.sh kde
 ```
 
+## Optimización para Note 20 Ultra / Exynos 990 con root
+
+Si usas un Note 20 Ultra 4G (Exynos 990, Mali-G77), One UI 8/Android 16 y root,
+hay un perfil dedicado en
+[`optimize/note20ultra/`](optimize/note20ultra/). Incluye:
+
+- APK **sharedUid** de Termux:X11 (mitiga el throttling de One UI 8).
+- Tweaks de root: phantom process killer, whitelist de batería y wakelock.
+- VirGL para Mali-G77 (no Turnip/Zink, eso es Adreno) y verificación.
+- Ajustes de KDE: compositor, efectos, Baloo y Akonadi desactivados.
+- Lanzador `launch-kde-optimized.sh` y notas sobre chroot.
+
 ## Solución de problemas
 
 - **No aparece nada en Termux:X11**

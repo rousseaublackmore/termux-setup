@@ -30,13 +30,16 @@ termux-setup/
 │   ├── termux/
 │   │   ├── install-x11-deps.sh # x11-repo, termux-x11-nightly, pulse, virgl
 │   │   └── launch-x11.sh       # abre la sesión en la app Termux:X11
-│   └── x11/
-│       ├── ubuntu/
-│       │   ├── install-desktop.sh
-│       │   └── start-session.sh
-│       └── arch/
-│           ├── install-desktop.sh
-│           └── start-session.sh
+│   ├── x11/
+│   │   ├── ubuntu/
+│   │   │   ├── install-desktop.sh
+│   │   │   └── start-session.sh
+│   │   └── arch/
+│   │       ├── install-desktop.sh
+│   │       └── start-session.sh
+│   └── optimize/note20ultra/   # perfil Exynos 990 + One UI 8 + root
+│       ├── termux/
+│       └── distro/
 ├── termux/
 │   └── install-proot-distro.sh # prepara Termux e instala las distros
 └── scripts/
@@ -159,6 +162,28 @@ solución de problemas.
 | IceWM    | Funciona (ligero) |
 | i3       | Funciona (X11) |
 | KDE      | Funciona, pesado |
+
+### Perfil para Note 20 Ultra (Exynos 990, root, One UI 8)
+
+Si tienes un Note 20 Ultra 4G con Exynos 990, Android 16/One UI 8 y root, usa el
+perfil específico en [`gui/optimize/note20ultra`](gui/optimize/note20ultra).
+Incluye:
+
+- APK **sharedUid** de Termux:X11 para mitigar el throttling de One UI 8.
+- Tweaks de root (phantom process killer, whitelist, wakelock).
+- VirGL para Mali-G77 y verificación de aceleración.
+- Ajustes de KDE (compositor/efectos/Baloo/Akonadi off) y lanzador optimizado.
+- Notas sobre chroot como mejora real de rendimiento con root.
+
+```bash
+bash gui/optimize/note20ultra/termux/install-shareduid-x11.sh
+bash gui/optimize/note20ultra/termux/root-tweaks.sh
+# dentro del proot:
+./gui/optimize/note20ultra/distro/install-mesa.sh
+./gui/optimize/note20ultra/distro/kde-optimize.sh
+# de vuelta en Termux:
+bash gui/optimize/note20ultra/termux/launch-kde-optimized.sh ubuntu
+```
 
 ## Notas sobre proot-distro
 
